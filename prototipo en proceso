@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusPro - Plataforma Empresarial</title>
+  <style>
+    /* ===== ESTILOS GLOBALES ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-image: url('https://umb.edu.mx/wp-content/uploads/2023/03/IMG_20230309_100414-scaled.jpg');
+      /* Fallback seguro */
+      /* background-image: url('https://images.unsplash.com/photo-1503264116251-35a269479413?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80'); */
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #333;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: -1;
+    }
+
+    /* ===== PANTALLAS ===== */
+    .screen, #mainContent {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ===== TARJETAS Y FORMULARIOS ===== */
+    .card {
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 12px;
+      padding: 30px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(4px);
+    }
+
+    h2 {
+      margin-bottom: 16px;
+      color: #1a3a6c;
+    }
+
+    p {
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 6px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .btn-success {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 8px 0;
+    }
+
+    .btn-primary {
+      background: #1a3a6c;
+      color: white;
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+    }
+
+    .btn-success {
+      background: #28a745;
+      color: white;
+    }
+
+    /* ===== MAIN CONTENT (página empresarial) ===== */
+    header {
+      background: rgba(26, 58, 108, 0.9);
+      color: white;
+      padding: 15px 0;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin-left: 24px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: rgba(255, 255, 255, 0.85);
+      margin: 40px 0;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: #1a3a6c;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #1a3a6c;
+      color: white;
+      padding: 12px 32px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 16px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 32px;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    /* Estilos para propuestas laborales */
+    #jobProposalsScreen .feature-card {
+      background: #f9fbfd;
+      border-radius: 8px;
+      transition: transform 0.2s;
+      padding: 16px;
+    }
+    #jobProposalsScreen .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+    }
+
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      margin-bottom: 16px;
+    }
+
+    footer {
+      background: #1a3a6c;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav ul li {
+        margin: 4px;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay"></div>
+
+  <!-- 1. Pantalla de login -->
+  <div id="loginScreen" class="screen">
+    <div class="card auth-box">
+      <h2>Bienvenido a la Universidad</h2>
+      <p>Conéctate o regístrate para acceder</p>
+      <button id="loginDirectBtn" class="btn-primary">Iniciar sesión</button>
+      <button id="createAccountBtn" class="btn-secondary">Crear cuenta</button>
+    </div>
+  </div>
+
+  <!-- 2. Formulario de registro (20 preguntas) -->
+  <div id="formScreen" class="screen hidden">
+    <div class="card form-container">
+      <h2>Registro de Datos Personales</h2>
+      <form id="personalForm">
+        <label>1. Nombre completo:</label>
+        <input type="text" name="nombre" required>
+
+        <label>2. Edad:</label>
+        <input type="number" name="edad" min="15" max="100" required>
+
+        <label>3. Género:</label>
+        <select name="genero" required>
+          <option value="">Selecciona</option>
+          <option value="masculino">Masculino</option>
+          <option value="femenino">Femenino</option>
+          <option value="otro">Otro</option>
+        </select>
+
+        <label>4. Correo electrónico:</label>
+        <input type="email" name="email" required>
+
+        <label>5. Teléfono:</label>
+        <input type="tel" name="telefono">
+
+        <label>6. Nombre de la universidad:</label>
+        <input type="text" name="prepa" required>
+
+        <!-- ✅ Corregido: 'anios_prepa' en lugar de 'años_prepa' -->
+        <label>7. Años cursados en la universidad:</label>
+        <input type="number" name="anios_prepa" min="1" max="6" required>
+
+        <label>8. Promedio general (0-10):</label>
+        <input type="number" name="promedio" min="0" max="10" step="0.1" required>
+
+        <label>9. ¿Tienes materias reprobadas?</label>
+        <label><input type="radio" name="reprobadas" value="si" required> Sí</label>
+        <label><input type="radio" name="reprobadas" value="no"> No</label>
+
+        <label>10. ¿Qué puesto deseas obtener?</label>
+        <input type="text" name="carrera" required>
+
+        <label>11. ¿Por qué te interesó el trabajo?</label>
+        <textarea name="motivo_carrera" rows="2" required></textarea>
+
+        <label>12. Nombre del trabajo de interés:</label>
+        <input type="text" name="trabajo1" required>
+
+        <label>13. Nombre de la segunda opción de trabajo:</label>
+        <input type="text" name="trabajo2" required>
+
+        <label>14. ¿Cuentas con personas que dependan de ti?</label>
+        <select name="vive_con" required>
+          <option value="">Selecciona</option>
+          <option value="padres">Padres</option>
+          <option value="madre">Madre</option>
+          <option value="padre">Padre</option>
+          <option value="abuelos">Abuelos</option>
+          <option value="solo">Solo/a</option>
+          <option value="otros">Otros familiares</option>
+        </select>
+
+        <label>15. ¿Tienes hermanos?</label>
+        <input type="number" name="hermanos" min="0" max="10">
+
+        <label>16. ¿Trabajas actualmente?</label>
+        <label><input type="radio" name="trabaja" value="si" required> Sí</label>
+        <label><input type="radio" name="trabaja" value="no"> No</label>
+
+        <label>17. ¿Necesitas apoyo económico para tus estudios?</label>
+        <label><input type="radio" name="apoyo_economico" value="si" required> Sí</label>
+        <label><input type="radio" name="apoyo_economico" value="no"> No</label>
+
+        <label>18. Estado civil:</label>
+        <select name="estado_civil" required>
+          <option value="">Selecciona</option>
+          <option value="soltero">Soltero/a</option>
+          <option value="casado">Casado/a</option>
+          <option value="union_libre">Unión libre</option>
+          <option value="otro">Otro</option>
+        </select>
+
+        <label>19. Código postal:</label>
+        <input type="text" name="cp" pattern="[0-9]{5}" placeholder="Ej. 50000" required>
+
+        <label>20. ¿Cómo te enteraste de este programa?</label>
+        <textarea name="como_se_entero" rows="2" required></textarea>
+
+        <button type="submit" class="btn-success">Completar registro</button>
+        <button type="button" id="backToLoginFromForm" class="btn-secondary">Regresar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Pantalla de propuestas laborales -->
+  <div id="jobProposalsScreen" class="screen hidden">
+    <div class="card">
+      <h2>🎯 Ofertas Laborales para ti</h2>
+      <p>Basado en tu perfil, estas son algunas oportunidades que podrían interesarte:</p>
+      <div id="proposalsList" style="margin-top: 20px;">
+        <!-- Las propuestas se generarán dinámicamente aquí -->
+      </div>
+      <button id="goToMainBtn" class="btn-primary" style="margin-top: 24px;">Ir a la plataforma</button>
+      <button id="backToFormBtn" class="btn-secondary" style="margin-top: 8px;">Editar perfil</button>
+    </div>
+  </div>
+
+  <!-- 3. Página empresarial completa -->
+  <div id="mainContent" class="hidden">
+    <!-- Header -->
+    <header>
+      <div class="header-content">
+        <div class="logo">Universidad Mexiquense del Bicentenario</div>
+        <nav>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <h1>Conectamos talento con oportunidades</h1>
+        <p>Plataforma integral para el seguimiento de ingresados, empleo y networking profesional.</p>
+        <a href="#servicios" class="btn">Explora nuestros servicios</a>
+      </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros" class="container">
+      <h2>Sobre la Universidad Mexiquense del Bicentenario</h2>
+      <p style="text-align: center; max-width: 800px; margin: 0 auto;">
+        Somos una institución comprometida con la formación integral de profesionales críticos, creativos y éticos,
+        al servicio del Estado de México y del país. Nuestra plataforma vincula a egresados, empresas y gobierno para
+        potenciar el desarrollo humano y económico regional.
+      </p>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" style="background-color1
